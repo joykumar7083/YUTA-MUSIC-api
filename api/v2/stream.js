@@ -9,7 +9,7 @@ function json(res, status, body) {
   return res.send(JSON.stringify(body));
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") return json(res, 204, {});
   if (req.method !== "GET") return json(res, 405, { success: false, error: "Method not allowed" });
   const source = String(req.query.source || "");
