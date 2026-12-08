@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
       url.searchParams.set("client_id", clientId);
       url.searchParams.set("format", "json");
       url.searchParams.set("id", id);
-      url.searchParams.set("audioformat", "mp32");
+      url.searchParams.set("audioformat", "flac");
       const upstream = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(9000) });
       if (!upstream.ok) return json(res, upstream.status, { success: false, error: "Jamendo track unavailable" });
       const payload = await upstream.json();
