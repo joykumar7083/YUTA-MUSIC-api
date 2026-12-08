@@ -2,14 +2,30 @@
   "version": 2,
   "builds": [
     {
+      "src": "api/v2/*.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "app.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
+      "src": "/api/v2/search",
+      "dest": "/api/v2/search.js"
+    },
+    {
+      "src": "/api/v2/stream",
+      "dest": "/api/v2/stream.js"
+    },
+    {
+      "src": "/api/v2/download",
+      "dest": "/api/v2/download.js"
+    },
+    {
       "src": "/(.*)",
-      "dest": "app.py"
+      "dest": "/app.py"
     }
   ]
 }
