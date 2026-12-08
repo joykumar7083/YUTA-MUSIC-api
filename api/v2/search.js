@@ -89,7 +89,7 @@ async function jamendoSearch(query, limit) {
   return (json.results || []).map(mapJamendo).filter(t => t.sourceId && t.title && t.audioUrl);
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") return send(res, 204, {});
   if (req.method !== "GET") return send(res, 405, { success: false, error: "Method not allowed" });
   const query = cleanText(req.query.q || req.query.query);
