@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
       const fileUrl = new URL(JAMENDO_BASE + "/tracks/file/");
       fileUrl.searchParams.set("client_id", clientId);
       fileUrl.searchParams.set("id", id);
-      fileUrl.searchParams.set("audioformat", "mp32");
+      fileUrl.searchParams.set("audioformat", "flac");
       fileUrl.searchParams.set("action", "download");
       const fileResponse = await fetch(fileUrl, { redirect: "manual", signal: AbortSignal.timeout(10000) });
       target = fileResponse.headers.get("location");
