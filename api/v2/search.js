@@ -81,7 +81,7 @@ async function jamendoSearch(query, limit) {
   url.searchParams.set("format", "json");
   url.searchParams.set("search", query);
   url.searchParams.set("limit", String(Math.min(limit, 50)));
-  url.searchParams.set("audioformat", "mp32");
+  url.searchParams.set("audioformat", "flac");
   url.searchParams.set("include", "musicinfo");
   const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(9000) });
   if (!response.ok) throw new Error("Jamendo returned HTTP " + response.status);
