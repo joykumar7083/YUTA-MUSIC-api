@@ -48,7 +48,9 @@ module.exports = async function handler(req, res) {
     if (!target || !/^https:\/\//i.test(target)) return json(res, 404, { success: false, error: "Stream URL unavailable" });
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Cache-Control", "no-store");
-    return res.redirect(302, target);
+    res.statusCode = 302;
+    res.setHeader("Location", target);
+    return res.end();
   } catch (error) {
     return json(res, 502, { success: false, error: error.message || "Stream provider error" });
   }
